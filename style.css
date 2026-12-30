@@ -1,0 +1,115 @@
+body {
+  min-height: 100vh;
+  color: #e6edf3;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(88, 101, 242, .35), transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(0, 212, 255, .22), transparent 32%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
+    #0d1117;
+  background-size: auto, auto, 42px 42px, 42px 42px, auto;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.container { position: relative; z-index: 1; }
+
+.bg-logos {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-logos span {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  opacity: .13;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2358a6ff' d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z'/%3E%3C/svg%3E");
+  animation: floatLogo 14s ease-in-out infinite alternate;
+}
+
+.bg-logos span:nth-child(1) { left: 6%;  top: 12%; animation-delay: 0s; }
+.bg-logos span:nth-child(2) { left: 14%; top: 68%; width: 24px; height: 24px; animation-delay: 2s; }
+.bg-logos span:nth-child(3) { left: 24%; top: 28%; width: 20px; height: 20px; animation-delay: 4s; }
+.bg-logos span:nth-child(4) { left: 82%; top: 16%; animation-delay: 1s; }
+.bg-logos span:nth-child(5) { left: 90%; top: 58%; width: 26px; height: 26px; animation-delay: 3s; }
+.bg-logos span:nth-child(6) { left: 74%; top: 82%; width: 20px; height: 20px; animation-delay: 5s; }
+.bg-logos span:nth-child(7) { left: 45%; top: 8%;  width: 22px; height: 22px; animation-delay: 2.5s; }
+.bg-logos span:nth-child(8) { left: 58%; top: 88%; width: 28px; height: 28px; animation-delay: 1.5s; }
+
+@keyframes floatLogo {
+  from { transform: translateY(0) rotate(-6deg); }
+  to   { transform: translateY(-34px) rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-logos span { animation: none; }
+}
+
+.panel {
+  background: rgba(22, 27, 34, .88);
+  border: 1px solid rgba(88, 166, 255, .35);
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.45), 0 0 35px rgba(88,101,242,.18);
+  backdrop-filter: blur(10px);
+}
+
+.prompt { color: #3fb950; font-family: Consolas, monospace; }
+.subtitle { color: #8b949e; }
+
+.search-box {
+  background: #010409;
+  border: 1px solid #30363d;
+  color: #e6edf3;
+}
+
+.search-box:focus {
+  background: #010409;
+  color: #e6edf3;
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 .2rem rgba(88,166,255,.22);
+}
+
+.search-box::placeholder { color: #6e7681; }
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border: 3px solid #58a6ff;
+  box-shadow: 0 0 0 6px rgba(88,166,255,.14), 0 0 32px rgba(88,166,255,.45);
+}
+
+.stat {
+  background: rgba(13,17,23,.78);
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  padding: 16px 8px;
+}
+
+.stat h3 { color: #58a6ff; font-family: Consolas, monospace; margin: 0; }
+.stat small { color: #8b949e; letter-spacing: .06em; text-transform: uppercase; }
+
+.badge-lang {
+  background: rgba(63,185,80,.16);
+  color: #3fb950;
+  border: 1px solid rgba(63,185,80,.45);
+}
+
+.repo-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 4px;
+  border-bottom: 1px solid #21262d;
+  text-align: left;
+}
+
+.repo-row:last-child { border-bottom: 0; }
+
+a { color: #58a6ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
